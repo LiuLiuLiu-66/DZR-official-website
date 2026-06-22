@@ -1,0 +1,1151 @@
+﻿
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长沙市大自然标识设计制作有限公司</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkGreen: '#0F5132',   // 墨绿色（主色）
+                        lightGreen: '#69B868',  // 果绿色（辅助色）
+                        darkBg: '#121212 ',      // 深色背景
+                        darkCard: '#1E1E1E',    // 深色卡片
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        pulse: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' }
+                        },
+                        float: {
+                            '0%,100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        parallax: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '100%': { transform: 'translateY(-15px)' }
+                        }
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        pulse: 'pulse 3s infinite',
+                        float: 'float 5s ease-in-out infinite',
+                        parallax: 'parallax 1s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            /* 玻璃态效果 */
+            .glass {
+                @apply bg-white/10 backdrop-blur-xl border border-white/20;
+            }
+            .glass-dark {
+                @apply bg-darkBg/80 backdrop-blur-2xl border border-white/10;
+            }
+            /* 导航样式 */
+            .nav-active {
+                @apply bg-lightGreen/20 text-lightGreen rounded-xl shadow-sm border border-lightGreen/30;
+            }
+            .nav-link-hover {
+                @apply relative transition-all duration-300 hover:text-lightGreen;
+            }
+            /* 卡片样式 - 极简玻璃态 */
+            .card-hover {
+                @apply transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 
+                hover:scale-[1.03] cursor-pointer;
+            }
+            .card-dark {
+                @apply bg-darkCard rounded-2xl border border-white/5 shadow-lg;
+            }
+            /* 按钮效果 */
+            .btn-effect {
+                @apply transition-all duration-300 active:scale-95 hover:shadow-xl 
+                rounded-xl overflow-hidden;
+            }
+            /* 图片效果 */
+            .img-hover {
+                @apply transition-transform duration-700 hover:scale-105;
+            }
+            .img-container {
+                @apply overflow-hidden rounded-2xl relative;
+            }
+            /* 文字样式 */
+            .text-gradient {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-lightGreen to-darkGreen;
+            }
+            .title-underline {
+                @apply w-20 h-1 bg-lightGreen mx-auto transition-all duration-500 hover:w-32 rounded-full;
+            }
+            .section-title {
+                @apply text-3xl md:text-4xl font-bold mb-3 transition-colors duration-300 hover:text-gradient;
+            }
+            /* 滚动动画 */
+            .fade-element {
+                @apply opacity-0 translate-y-10 transition-all duration-700;
+            }
+            .fade-element.visible {
+                @apply opacity-100 translate-y-0;
+            }
+            /* 轮播样式 */
+            .strength-carousel-item {
+                @apply absolute inset-0 opacity-0 transition-opacity duration-1000;
+            }
+            .strength-carousel-item.active {
+                @apply opacity-100;
+            }
+            .carousel-dot {
+                @apply w-2 h-2 rounded-full bg-white/30 transition-all duration-300;
+            }
+            .carousel-dot.active {
+                @apply w-6 bg-lightGreen;
+            }
+            /* 视差效果 */
+            .parallax-element {
+                @apply will-change-transform;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-200 bg-darkBg overflow-x-hidden scroll-smooth">
+    <!-- 顶部导航栏 - 毛玻璃效果 -->
+    <header id="mainHeader" class="sticky top-0 z-50 glass-dark transition-all duration-500">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4 md:py-5">
+                <!-- 企业Logo -->
+                <a href="#" class="flex items-center gap-3 transition-all duration-300 hover:scale-105">
+                    <div class="w-12 h-12 glass rounded-xl flex items-center justify-center group">
+                        <i class="fa fa-leaf text-lightGreen text-xl transition-all duration-500 group-hover:text-white group-hover:rotate-12"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-xl transition-all duration-300">大自然标识</h1>
+                    </div>
+                </a>
+
+                <!-- 桌面端导航 -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="py-2.5 px-5 nav-active transition-all duration-300 rounded-xl nav-link-hover">首页</a>
+                    <a href="#about" class="py-2.5 px-5 text-white rounded-xl transition-all duration-300 nav-link-hover">公司介绍</a>
+                    <a href="#honor" class="py-2.5 px-5 text-white rounded-xl transition-all duration-300 nav-link-hover">资质荣誉</a>
+                    <a href="#business" class="py-2.5 px-5 text-white rounded-xl transition-all duration-300 nav-link-hover">业务板块</a>
+                    <a href="#cases" class="py-2.5 px-5 text-white rounded-xl transition-all duration-300 nav-link-hover">重点案例</a>
+                    <a href="#strength" class="py-2.5 px-5 text-white rounded-xl transition-all duration-300 nav-link-hover">企业实力</a>
+                </nav>
+
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-white text-2xl transition-all duration-300 hover:scale-110 active:scale-90">
+                    <i class="fa fa-bars transition-all duration-300"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden glass-dark border-t border-white/10 transition-all duration-300">
+            <div class="container mx-auto px-4 py-3 flex flex-col gap-2">
+                <a href="#home" class="py-2.5 px-5 text-white rounded-xl hover:bg-lightGreen/20 hover:text-lightGreen transition-all duration-300">首页</a>
+                <a href="#about" class="py-2.5 px-5 text-white rounded-xl hover:bg-lightGreen/20 hover:text-lightGreen transition-all duration-300">公司介绍</a>
+                <a href="#honor" class="py-2.5 px-5 text-white rounded-xl hover:bg-lightGreen/20 hover:text-lightGreen transition-all duration-300">资质荣誉</a>
+                <a href="#business" class="py-2.5 px-5 text-white rounded-xl hover:bg-lightGreen/20 hover:text-lightGreen transition-all duration-300">业务板块</a>
+                <a href="#cases" class="py-2.5 px-5 text-white rounded-xl hover:bg-lightGreen/20 hover:text-lightGreen transition-all duration-300">重点案例</a>
+                <a href="#strength" class="py-2.5 px-5 text-white rounded-xl hover:bg-lightGreen/20 hover:text-lightGreen transition-all duration-300">企业实力</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页轮播图 - 视差效果 -->
+    <section id="home" class="relative h-[600px] md:h-[700px] overflow-hidden">
+        <div class="carousel relative w-full h-full">
+            <div class="carousel-item absolute w-full h-full opacity-0 transition-opacity duration-1000">
+                <div class="img-container w-full h-full">
+                    <img src="https://picsum.photos/id/1031/1920/1080" class="w-full h-full object-cover img-hover parallax-element" alt="标识设计制作">
+                </div>
+                <div class="absolute inset-0 bg-black/60 flex items-center">
+                    <div class="container mx-auto px-4 text-white">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeInUp">专业标识设计制作</h2>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl animate-fadeInUp animation-delay-200">一站式标识系统解决方案服务商，匠心打造高品质目视化工程</p>
+                        <a href="#business" class="bg-lightGreen hover:bg-darkGreen text-white px-8 py-4 rounded-xl inline-block transition-all btn-effect animate-fadeInUp animation-delay-400">
+                            查看业务 <i class="fa fa-arrow-right ml-2 transition-transform duration-300 hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item absolute w-full h-full opacity-0 transition-opacity duration-1000">
+                <div class="img-container w-full h-full">
+                    <img src="https://picsum.photos/id/1048/1920/1080" class="w-full h-full object-cover img-hover parallax-element" alt="工程案例">
+                </div>
+                <div class="absolute inset-0 bg-black/70 flex items-center">
+                    <div class="container mx-auto px-4 text-white">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeInUp">匠心品质 服务至上</h2>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl animate-fadeInUp animation-delay-200">专注目视化行业十余年，为各类企业提供专业目视化解决方案</p>
+                        <a href="#cases" class="bg-lightGreen hover:bg-darkGreen text-white px-8 py-4 rounded-xl inline-block transition-all btn-effect animate-fadeInUp animation-delay-400">
+                            经典案例 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item absolute w-full h-full opacity-0 transition-opacity duration-1000">
+                <div class="img-container w-full h-full">
+                    <img src="https://picsum.photos/id/177/1920/1080" class="w-full h-full object-cover img-hover parallax-element" alt="定制服务">
+                </div>
+                <div class="absolute inset-0 bg-black/60 flex items-center">
+                    <div class="container mx-auto px-4 text-white">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeInUp">一站式定制服务</h2>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl animate-fadeInUp animation-delay-200">从设计到生产安装，全程品质把控，打造专属目视化系统</p>
+                        <a href="#contact" class="bg-lightGreen hover:bg-darkGreen text-white px-8 py-4 rounded-xl inline-block transition-all btn-effect animate-fadeInUp animation-delay-400">
+                            联系我们 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 轮播指示器 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+            <button class="carousel-dot active" data-index="0"></button>
+            <button class="carousel-dot" data-index="1"></button>
+            <button class="carousel-dot" data-index="2"></button>
+        </div>
+        
+        <!-- 轮播控制按钮 -->
+        <button class="absolute left-6 top-1/2 -translate-y-1/2 glass w-12 h-12 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:bg-lightGreen/50 hover:scale-110 active:scale-90" id="prevBtn">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+        <button class="absolute right-6 top-1/2 -translate-y-1/2 glass w-12 h-12 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:bg-lightGreen/50 hover:scale-110 active:scale-90" id="nextBtn">
+            <i class="fa fa-chevron-right"></i>
+        </button>
+    </section>
+
+    <!-- 公司介绍 -->
+    <section id="about" class="py-20 bg-darkBg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-element">
+                <h2 class="section-title">公司介绍</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="card-dark p-2 fade-element card-hover">
+                    <div class="img-container">
+                        <img src="https://picsum.photos/id/1076/800/600" alt="公司介绍" class="w-full h-auto img-hover">
+                    </div>
+                </div>
+                <div class="fade-element">
+                    <h3 class="text-2xl font-bold text-lightGreen mb-6 transition-colors duration-300">长沙市大自然标识设计制作有限公司</h3>
+                    <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                        长沙市大自然标识设计制作有限公司，前身为长沙鑫诚标识厂，自2006年创立起，历经十八年不懈耕耘，始终聚焦工厂目视化核心领域，逐步从标识制造领域深耕拓展，现已发展为以工厂目视化为核心，涵盖导向标识、展示展览、连锁品牌打造、产品定制等多领域的综合性源头制造厂商，实力雄厚、口碑优良，成为多行业企业工厂目视化解决方案的优选合作伙伴。
+                    </p>
+                    <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                        【核心优势·工厂目视化】公司深耕工厂目视化领域，具备成熟的技术积淀与丰富实操经验，现承接的多个工厂目视化项目已顺利进入设计、落地阶段，以实际项目彰显服务能力。依托自有生产硬实力，公司工厂位于长沙望城区茶亭镇，占地20多亩的独立标准化产业园区实行全流程目视化管理，布局清晰、动线规范，实现生产可视化与质量可追溯；园区内七栋标准化生产车间配备全套高精度设备及专业生产、研发车间，为目视化项目落地筑牢硬件根基。
+                    </p>
+                    <p class="text-gray-300 leading-relaxed text-lg">
+                        同时，公司拥有100多人的高素质团队，汇聚10位高级管理人才、6位工程师级别技术人才及30多名高级技术人员，凭借卓越技艺与高效管理，年产值已突破5000万元，为各类目视化项目的高效、高质量落地提供坚实的人才与管理保障。
+                    </p>
+                    <div class="mt-10 grid grid-cols-3 gap-4">
+                        <div class="card-dark text-center p-5 rounded-2xl transition-all duration-500 hover:scale-105">
+                            <span class="block text-4xl font-bold text-lightGreen mb-2">10+</span>
+                            <span class="text-gray-400">行业经验</span>
+                        </div>
+                        <div class="card-dark text-center p-5 rounded-2xl transition-all duration-500 hover:scale-105">
+                            <span class="block text-4xl font-bold text-lightGreen mb-2">1000+</span>
+                            <span class="text-gray-400">服务客户</span>
+                        </div>
+                        <div class="card-dark text-center p-5 rounded-2xl transition-all duration-500 hover:scale-105">
+                            <span class="block text-4xl font-bold text-lightGreen mb-2">5000+</span>
+                            <span class="text-gray-400">成功案例</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 公司资质及荣誉 -->
+    <section id="honor" class="py-20 bg-[#151515]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-element">
+                <h2 class="section-title">公司资质及荣誉</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/1/300/300" alt="资质证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">营业执照</h4>
+                </div>
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/2/300/300" alt="资质证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">质量管理体系认证证书</h4>
+                </div>
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/3/300/300" alt="资质证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">环境管理体系认证证书</h4>
+                </div>
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/4/300/300" alt="资质证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">职业健康安全管理体系认证证书</h4>
+                </div>
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/5/300/300" alt="荣誉证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">广告标识标牌设计制作安装服务企业资质证书</h4>
+                </div>
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/6/300/300" alt="荣誉证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">科技型中小企业</h4>
+                </div>
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/7/300/300" alt="荣誉证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">高新技术企业证书</h4>
+                </div>
+                <div class="card-dark p-6 rounded-2xl text-center card-hover fade-element">
+                    <div class="img-container mb-4">
+                        <img src="https://picsum.photos/id/8/300/300" alt="荣誉证书" class="w-full h-40 object-contain img-hover">
+                    </div>
+                    <h4 class="font-medium text-white">零食优选-2025优秀工程合作商</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 业务板块 -->
+    <section id="business" class="py-20 bg-darkBg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-element">
+                <h2 class="section-title">业务板块</h2>
+                <div class="title-underline"></div>
+                <p class="text-gray-400 mt-5 text-lg">专注各行业车间目视化系统设计、制作、安装，提供一站式解决方案</p>
+            </div>
+
+            <!-- 业务板块导航 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button class="business-tab active bg-lightGreen text-white px-6 py-3 rounded-xl btn-effect" data-tab="all">全部业务</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="visual">目视化板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="traffic">交通板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="traffic">连锁板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="hospital">医院板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="school">学校板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="municipal">市政板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="party">党建板块</button>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 mb-16">
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="scenic">景区板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="exhibition">展示展览</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="mall">商业综合体板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="property">地产业务板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="custom">产品定制板块</button>
+                <button class="business-tab glass text-white hover:bg-lightGreen/30 hover:text-lightGreen px-6 py-3 rounded-xl transition-colors btn-effect" data-tab="rural">乡村振兴板块</button>
+            </div>
+
+            <!-- 业务板块内容 -->
+            <div class="business-content space-y-16">
+                <!-- 目视化板块 -->
+                <div class="business-item fade-element" data-category="visual">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1028/800/500" alt="目视化板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">目视化板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                               我们打造全场景、全品类目视化管理系统，面向机械制造、新能源、医药化工、纺织建材等各类生产工厂，同时服务仓储物流、建筑基建、电力矿山、产业园区、政企院校、商超汽修、危化水务、数据中心等多领域场景，为各行业客户提供一站式定制化目视化整体解决方案。
+                            </p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                                我们采用高品质材料制作，设计科学规范，符合国家相关标准，色彩鲜明、清晰易懂，帮助企业实现标准化、规范化管理，打造安全、高效的工作环境。
+                            </p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                              我们已成功落地至简打印机再制造等多个目视化全案项目，可提供从方案设计、产品定制到现场安装的一站式落地服务，具备丰富的多行业现场实施经验。  
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 交通板块 -->
+                <div class="business-item fade-element" data-category="traffic">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1036/800/500" alt="交通板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">交通板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                              公司专业承接各类交通领域标识导视一站式工程：涵盖地铁、高铁、城际、机场等轨道交通枢纽全套导向、疏散、公示类标识系统；高速、市政道路、城市路牌、公交站台、地下车库等道路交通标牌工程；物流园区、货运场站、加油站、大型停车场车流人车动线导视、安全警示标识；同时可服务路桥、市政、矿山水利等基建项目的施工现场临时交通警示类目视化工程。
+                            </p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                                产品具有反光效果好、使用寿命长、耐候性强等特点，适用于地铁、城市道路、高速公路、停车场、工业园区等各类交通场所，保障交通出行安全有序。
+                            </p>
+                            <p class="text-gray-300 mb5 leading-relaxed text-lg">
+                                公司已先后落地多项国内重点交通标识工程项目，包含广州地铁 3 号线东延线广告灯箱、广州地铁 10 号线公共区广告灯箱及导向标识、重庆轨道交通 24 号线一期工程导向标识、湖南湘江新区高速公路指示牌政府采购等大型项目，具备轨道交通、市政公路类大型标识工程的批量生产与全域落地交付能力。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="business-item fade-element" data-category="visual">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1028/800/500" alt="连锁板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">连锁板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                               长沙市大自然标识设计制作有限公司深耕连锁品牌标准化形象升级与全国门店统一目视化工程，具备多品类连锁品牌批量复制、全国多店同步落地的成熟交付经验，核心标杆项目包含湖南省体育局体彩中心全省专营店形象标准化建设大型连锁项目、湖南银行多家支行门店统一标识升级、零食优选、东方墨兰、日立智慧空气馆全国连锁展厅全案落地、徐富贵火锅连锁门店品牌形象包装等，全面适配金融门店、体育专营、餐饮连锁、家居展厅、商业商超等各类连锁品牌场景，可承接单店定制、多店统一、全国批量迭代等全类型连锁升级需求。
+                            </p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                               公司一站式承接连锁全品类目视化产品，涵盖门店招牌发光字、户外精神堡垒、门店导视系统、功能标识、品牌形象墙、展厅展板、宣传灯箱、VI配套物料及门店整体形象提质等全套产品。
+                            </p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                             深耕连锁行业痛点，严格执行风格、工艺、标准、交付四维统一，可定制品牌标准化模板，保障全部门店视觉形象统一规整。依托自有规模化工厂，具备批量量产、色差可控、快速供货、异地施工的高效交付能力，适配品牌拓店、翻新迭代等高频需求。全程提供设计、生产、安装、维保闭环服务，熟悉连锁品牌验收规范，助力各大连锁品牌实现形象标准化、规范化、高端化升级。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 其余业务板块保留相同结构 -->
+                <div class="business-item fade-element" data-category="hospital">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1058/800/500" alt="医院板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">医院板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                             长沙市大自然标识设计制作有限公司深耕医疗行业标识导视与目视化工程领域，拥有丰富的公立医院项目落地经验，先后成功服务湖南省肿瘤医院、长沙市中医医院、娄底市妇幼保健院（娄底市儿童医院）、洪山正骨医院等多家医疗机构，适配综合医院、专科医院、妇幼院区新旧建设及升级改造各类场景。
+                            </p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                                公司可一站式承接医院全域标识系统，涵盖院区户外导视、楼栋索引、楼层导向、科室门牌、病房标识、专家公示、就医流程展板、医疗文化墙、科普宣传栏，以及医用危废分类、院感提示、消防疏散、无障碍配套等专项医疗目视化产品。
+                            </p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">
+                                深耕医疗场景特性，熟知医院人流动线规划及就医服务需求，采用医用级环保抗菌、耐消毒易清洁材质，搭配人性化、规范化的专业设计，依托自有工厂实现设计、生产、安装、售后全流程闭环交付，产品耐用易维护、整体视觉统一规范，可高标准满足公立医院高标准、严合规的建设与运维要求。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 剩余业务板块代码保持一致，全部使用深色卡片样式 -->
+                <!-- 学校、市政、党建、景区、展览、商业、地产、定制、乡村板块 -->
+                <div class="business-item fade-element" data-category="school">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1059/800/500" alt="学校板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">学校板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司深耕校园文化建设与校园标识导视领域，拥有丰富的中小学、实验学校公立校建项目落地经验，先后承接湖南师大附中星城实验学校、衡东县船山实验中学、沅江市南洞庭实验学校等多所院校的校园文化及标识配套工程，适配公办中小学、实验院校等各类校园新建及升级改造场景。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">全域标识与文化建设产品，涵盖校园户外导视牌、精神堡垒、楼栋索引、校园总平图、道路警示标识、班级门牌、功能室标识、走廊吊挂导向牌、校园文化墙、墙体文化彩绘、宣传栏、公示展板、温馨提示标语、安全警示及实训车间目视化配套系统。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">深耕校园场景特性，贴合教育行业办学理念与青少年审美标准，设计风格简约大气、文明育人、安全规范，色彩温和护眼、文字清晰醒目；产品采用环保耐候、防磕碰、抗磨损材质，适配校园高频使用环境，搭配自研易维护灯箱、可调节标识等专利工艺，后期运维便捷高效。依托自有标准化工厂，实现方案设计、文化深化、定制生产、现场安装、售后维保全流程闭环交付，严格遵循公立学校招投标及验收标准，可高标准完成校园标准化、特色化、安全化的文化建设与标识导视整体落地。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-item fade-element" data-category="municipal">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1060/800/500" alt="市政板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">市政板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司深耕市政公共领域标识导视与文旅配套工程，具备丰富的政府国企、城建文旅、应急消防、公共景观类市政项目招投标及落地履约经验，先后承接新邵筱溪国家湿地公园标识升级、长沙开福区鹅秀消防站文化建设、娄底市消防救援支队标识配套、湖南湘江新区高速交通标识等多项标杆市政项目，全面适配城市更新、公共景区、应急消防、道路交通、公共场馆等各类市政改造与新建场景。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">公司可一站式承接全品类市政配套产品，涵盖市政道路路名牌、交通指示标牌、道路警示导视系统、湿地公园及市政公园导视标识、公共区域宣传栏、文化主题标识、消防应急场馆文化上墙、政务公示展板、公共文明温馨提示、城市公共景观标识等全系列市政目视化产品。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">所有项目严格遵循市政国标规范与市容风貌标准，设计贴合城市整体形象、规整大气、合规统一，产品采用高强度耐候、防腐防锈、抗老化材质，可长期适配户外露天、高频巡查的市政公共场景。依托自有工厂全流程闭环交付能力，从方案规划、标准化设计、批量生产到现场规范施工、售后维保一站式落地，熟悉市政政府采购流程、验收标准与资料规范，高效适配城市提质、文明创建、文旅升级、交通优化等各类市政工程需求，为城市公共空间提供标准化、规范化、品质化的标识导视整体解决方案。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-item fade-element" data-category="party">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1061/800/500" alt="党建板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">党建板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司专业承接政企单位、园区社区、国企厂区、学校医院等场景的党建文化阵地建设、红色文化氛围营造、党建标识目视化整体工程，拥有丰富的党政单位、国有企事业单位党建标准化建设落地经验。可一站式完成党建方案策划、内容设计、文化制作、现场施工落地，适配党建活动室升级、党群服务中心打造、红色长廊建设、机关文化提质、支部标准化建设等各类党建改造及新建项目。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">公司主营党建全系列产品：党建文化墙、入党誓词墙、党员风采公示栏、党务公开宣传栏、党建制度展板、廉政文化墙、红色精神文化长廊、荣誉公示墙、主题教育宣传标识、户外党建发光标识、精神堡垒、楼道党建文化升级、支部台账公示牌、廉洁文化标语及各类党建氛围配套目视化系统。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">严格遵循党政宣传规范与红色文化标准，内容严谨合规、版式庄重大气、配色正统标准，贴合机关单位、国企校园的党建整体风貌。产品选用环保耐用、防潮防腐、高清耐候材质，做工精细、质感高级、不易褪色，适配室内长期展示与户外长效宣传场景。依托自有工厂全流程闭环交付，熟悉党政项目验收标准与内容审核要求，可快速落地标准化、规范化、特色化的党建文化阵地，助力各单位打造高标准、高颜值、可落地、可检查的新时代党建文化示范阵地。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-item fade-element" data-category="scenic">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1039/800/500" alt="景区板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">景区板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司深耕景区文旅、湿地公园、城市公园、文旅街区等场景标识导视与景观提质工程，拥有丰富的文旅项目全案落地经验，曾承接橘子洲头、岳麓区、铜官窑、石牛寨、梵净山景区标识项目、湖南大通湖国家湿地公园、南山国家森林公园、新疆金胡杨、叶尔湿地景区项目等多项标杆文旅景区项目，适配国家级湿地公园、城市市政公园、文旅特色街区、生态景区、乡村文旅示范点等各类场景的新建与提质改造需求。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">公司可一站式承接景区全系列文旅产品：景区精神堡垒、景观造型标识、园区总平导视牌、景点介绍牌、花草树木科普标识、步道指引标识、停车场导视系统、温馨提示警示牌、文明旅游宣传展板、文旅文化墙、仿古景观标识、户外发光景观字、园林配套景观设施等全套景区目视化系统。深谙文旅景区设计调性，结合自然生态、人文特色与地域文化定制设计，风格自然雅致、辨识度高、融合景区整体风貌。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">产品采用高强度户外耐候、防腐防锈、抗风化材质，适配露天长期日晒雨淋环境，经久耐用、不易褪色。依托自有源头工厂，可实现方案规划、文化深化、精工生产、现场标准化安装、售后维保全流程闭环交付，熟悉文旅、市政景区项目验收标准，可高标准完成景区规范化、特色化、景观化的标识导视整体落地，助力文旅景区提升整体形象与游客游览体验。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-item fade-element" data-category="exhibition">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1042/800/500" alt="展示展览" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">展示展览</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司专业从事政企展厅、企业展馆、文化展示空间、主题展台美陈等展示展览一体化建设工程，深耕展厅策划、视觉设计、定制制作与现场搭建全链条服务，可满足政企单位、产业园区、企业总部、院校阵地、党建展厅、商业展示空间的新建打造与提质升级需求，落地案例丰富、实战经验成熟，先后成功打造华实建设集团企业整馆展厅、恒通展厅、邵阳公司电子展厅、日立智慧空气馆全国连锁展示空间等多个标杆展陈项目，覆盖政企数字展厅、企业品牌展馆、连锁终端展厅等多元场景。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">主营全套展陈配套产品：形象背景墙、荣誉成果展示、主题造型景观、图文展板、展台美陈、氛围亮化、展厅导视、发光展示系统及整体空间包装。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">可根据品牌调性与展示主题定制差异化方案，布局规整、质感高级、展示逻辑清晰。产品用料优质、工艺精细、稳固耐用，适配长期常态化展示场景。依托自有工厂全流程闭环服务，实现策划、设计、生产、安装、维保一站式落地，专业打造标准化、精品化、沉浸式高端展示展览空间。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-item fade-element" data-category="mall">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1044/800/500" alt="商业综合体板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">商业综合体板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司专注商业综合体、商圈街区、商超卖场、农贸市场、商务写字楼等商业场景，承接新建项目全域标识配套、老旧商圈提质改造及商业氛围迭代升级等一体化工程。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">业务涵盖楼顶发光字、精神堡垒、全场导视系统、楼层业态指引、商铺门牌、停车场人车分流标识、安全警示、主题美陈、氛围亮化、品牌形象墙、广告灯箱及商业营销配套物料等全品类产品。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">深谙商业运营与人流动线逻辑，设计兼顾实用性、美观度与商业氛围，有效优化场内客流秩序、提升空间整体质感。产品采用高耐候、抗撞击、易清洁材质，适配商业大客流、全天候高频使用场景。依托自有工厂全流程闭环交付优势，高效适配商业项目高标准、高颜值、工期紧的建设需求，已落地嘉兴时代广场、武汉大悦城、郑州泰和里、步步高梅溪新天地、天健悦荟广场南区标识升级、大型商业综合体幕墙及楼顶发光字、商管年度营销物料全案等标杆项目，为各类商业空间打造规范统一、耐用高端的视觉导视体系。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-item fade-element" data-category="property">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1045/800/500" alt="地产业务板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">地产业务板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司专注高端住宅、商住社区、营销示范区、产业园区等地产场景，专业承接全域导视标识、景观配套、空间提质一体化工程，具备成熟的地产标准化项目落地经验，成功服务藏珑·湖上国际花园、正荣地产等知名房企，落地高端社区全套导视配套、营销示范区形象打造、园区标识升级改造等标杆项目，适配楼盘新建交付、示范区包装、老旧园区提质整改等各类场景需求。</p>
+                            <p class="text-gray-300  mb-5 leading-relaxed text-lg">业务涵盖地产全品类目视化产品：社区精神堡垒、出入口形象标识、楼顶发光字、园区总平导视、楼栋单元号牌、园林景观提示标识、安全警示标牌、人车分流导视、地下车库交通系统、营销展厅形象展示与示范区配套物料。</p>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">设计贴合高端社区简约雅致的审美调性，视觉规整统一、质感出众，契合楼盘品牌定位与人居氛围。产品甄选耐候防腐、防晒抗老化、防撞耐磨的优质材质，适配户外长期使用与小区高频运维场景，稳固耐用、维护便捷。依托自有工厂全流程闭环交付，严格遵循地产高标准验收规范，精准匹配项目建设节点，支持分期落地，搭配长效售后维保，为各类地产项目打造标准化、精品化、高颜值的社区导视标识体系。</p>
+                        </div>
+                    </div>
+                </div>  
+
+                <div class="business-item fade-element" data-category="custom">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1047/800/500" alt="产品定制板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">产品定制板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">长沙市大自然标识设计制作有限公司专注非标艺术造型、特色场景打造及异形软装定制服务，打破常规标准化标识局限，主打个性化、艺术化、差异化视觉造景，适配政企特色阵地、商业网红场景、高端社区景观、展厅艺术装置、文旅景观小品等各类定制场景，具备丰富的复杂异形结构、非标造型工程落地经验。</p>
+                            <p class="text-gray-300 leading-relaxed text-lg">业务涵盖全品类高端定制产品：异形精神堡垒、特色景观小品、网红打卡造型、异形文化墙、镂空艺术造型、非标发光装置、定制雕塑、立体LOGO造型、主题氛围软装及特殊工艺定制产品。</p>
+                            <p class="text-gray-300 leading-relaxed text-lg">支持创意策划、方案设计、结构深化、工艺打样到现场施工的全流程一对一专属定制，可结合场地风格、品牌调性与预算精准落地。精通异形折弯、无缝工艺、高端烤漆、精细灯光等复杂制作工艺，产品造型独特、质感出众、无同质化。依托自有工厂柔性生产与非标施工实力，高效攻克各类高难度定制项目，精准还原设计效果，为各类场景打造高辨识度、专属化的高端视觉景观。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-item fade-element" data-category="rural">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="card-dark p-2 card-hover">
+                            <div class="img-container h-120">
+                                <img src="https://picsum.photos/id/1049/800/500" alt="乡村振兴板块" class="w-full h-full object-cover img-hover">
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-lightGreen mb-6">乡村振兴板块</h3>
+                            <p class="text-gray-300 mb-5 leading-relaxed text-lg">乡村振兴标识系统，融合乡村文化与地域特色，突出乡村文化特色，打造宜居宜业的乡村环境。</p>
+                            <p class="text-gray-300 leading-relaxed text-lg">助力美丽乡村建设，推动乡村旅游发展与乡村振兴战略实施。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 重点案例 -->
+    <section id="cases" class="py-20 bg-[#151515]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-element">
+                <h2 class="section-title">重点案例</h2>
+                <div class="title-underline"></div>
+                <p class="text-gray-400 mt-5 text-lg">精选优质案例，见证我们的专业实力</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-dark rounded-2xl overflow-hidden card-hover fade-element">
+                    <div class="img-container">
+                        <img src="https://picsum.photos/id/1015/600/400" alt="重点案例" class="w-full h-56 object-cover img-hover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">长沙市第一医院标识系统</h3>
+                        <p class="text-lightGreen text-sm mb-4">医院板块 | 完整导视系统</p>
+                        <p class="text-gray-400 text-sm line-clamp-3">为医院提供全套标识导向系统设计制作，涵盖门诊、住院部、医技楼等全域标识，提升医院服务效率...</p>
+                        <button class="mt-5 text-lightGreen hover:text-white text-sm font-medium flex items-center transition-all duration-300">
+                            查看详情 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-dark rounded-2xl overflow-hidden card-hover fade-element">
+                    <div class="img-container">
+                        <img src="https://picsum.photos/id/1019/600/400" alt="重点案例" class="w-full h-56 object-cover img-hover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">岳麓山景区标识升级项目</h3>
+                        <p class="text-lightGreen text-sm mb-4">景区板块 | 旅游导视系统</p>
+                        <p class="text-gray-400 text-sm line-clamp-3">结合景区自然文化特色，设计制作全新导视标识系统，提升游客游览体验，美化景区环境...</p>
+                        <button class="mt-5 text-lightGreen hover:text-white text-sm font-medium flex items-center transition-all duration-300">
+                            查看详情 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-dark rounded-2xl overflow-hidden card-hover fade-element">
+                    <div class="img-container">
+                        <img src="https://picsum.photos/id/1023/600/400" alt="重点案例" class="w-full h-56 object-cover img-hover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">长沙市某中学文化标识建设</h3>
+                        <p class="text-lightGreen text-sm mb-4">学校板块 | 校园文化系统</p>
+                        <p class="text-gray-400 text-sm line-clamp-3">打造特色校园文化标识，涵盖教学楼导视、文化墙、宣传栏等，营造浓厚校园文化氛围...</p>
+                        <button class="mt-5 text-lightGreen hover:text-white text-sm font-medium flex items-center transition-all duration-300">
+                            查看详情 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-dark rounded-2xl overflow-hidden card-hover fade-element">
+                    <div class="img-container">
+                        <img src="https://picsum.photos/id/1033/600/400" alt="重点案例" class="w-full h-56 object-cover img-hover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">万达广场商业标识项目</h3>
+                        <p class="text-lightGreen text-sm mb-4">商业综合体板块 | 商场导视</p>
+                        <p class="text-gray-400 text-sm line-clamp-3">为大型商业综合体提供全套标识设计制作，包括楼层导视、店铺招牌、广告灯箱等...</p>
+                        <button class="mt-5 text-lightGreen hover:text-white text-sm font-medium flex items-center transition-all duration-300">
+                            查看详情 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-dark rounded-2xl overflow-hidden card-hover fade-element">
+                    <div class="img-container">
+                        <img src="https://picsum.photos/id/1038/600/400" alt="重点案例" class="w-full h-56 object-cover img-hover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">市政道路交通安全标识工程</h3>
+                        <p class="text-lightGreen text-sm mb-4">交通板块 | 市政标识</p>
+                        <p class="text-gray-400 text-sm line-clamp-3">承接城市市政道路标识项目，包括交通指示牌、警示牌、反光标识等，保障道路交通安全...</p>
+                        <button class="mt-5 text-lightGreen hover:text-white text-sm font-medium flex items-center transition-all duration-300">
+                            查看详情 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-dark rounded-2xl overflow-hidden card-hover fade-element">
+                    <div class="img-container">
+                        <img src="https://picsum.photos/id/1040/600/400" alt="重点案例" class="w-full h-56 object-cover img-hover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">美丽乡村示范村标识建设</h3>
+                        <p class="text-lightGreen text-sm mb-4">乡村振兴板块 | 乡村标识</p>
+                        <p class="text-gray-400 text-sm line-clamp-3">助力乡村振兴，打造特色乡村标识系统，提升乡村形象，推动乡村旅游发展...</p>
+                        <button class="mt-5 text-lightGreen hover:text-white text-sm font-medium flex items-center transition-all duration-300">
+                            查看详情 <i class="fa fa-angle-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 fade-element">
+                <a href="#" class="bg-lightGreen hover:bg-darkGreen text-white px-8 py-4 rounded-xl inline-block transition-all btn-effect">
+                    查看更多案例 <i class="fa fa-th-large ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 企业实力 -->
+    <section id="strength" class="py-20 bg-darkBg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-element">
+                <h2 class="section-title">企业实力</h2>
+                <div class="title-underline"></div>
+                <p class="text-gray-400 mt-5 text-lg">雄厚实力保障，铸就品质工程</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- 左侧：生产实力 + 设计实力 -->
+                <div class="space-y-16 fade-element">
+                    <!-- 生产实力 -->
+                    <div class="card-dark p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-lightGreen mb-6 flex items-center">
+                            <i class="fa fa-industry glass w-10 h-10 rounded-full flex items-center justify-center mr-3 text-white"></i>
+                            生产实力
+                        </h3>
+                        <div class="space-y-3 text-gray-300 mb-6">
+                            <p>• 现代化标准生产基地，占地面积5000余平方米</p>
+                            <p>• 引进先进生产设备，包括雕刻机、剪板机、折弯机、喷塑流水线、UV打印机等</p>
+                            <p>• 专业生产团队50余人，年生产能力达千万级</p>
+                            <p>• 标准化生产流程，严格质量管控，确保产品品质</p>
+                        </div>
+                        <div class="relative h-60 rounded-xl overflow-hidden" id="productionCarousel">
+                            <div class="strength-carousel-item active">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/111/800/450" class="w-full h-full object-cover img-hover" alt="生产实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/112/800/450" class="w-full h-full object-cover img-hover" alt="生产实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/113/800/450" class="w-full h-full object-cover img-hover" alt="生产实力">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 设计实力 -->
+                    <div class="card-dark p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-lightGreen mb-6 flex items-center">
+                            <i class="fa fa-paint-brush glass w-10 h-10 rounded-full flex items-center justify-center mr-3 text-white"></i>
+                            设计实力
+                        </h3>
+                        <div class="space-y-3 text-gray-300 mb-6">
+                            <p>• 资深设计团队15人，均具备多年标识设计经验</p>
+                            <p>• 提供从创意设计、方案优化到施工图纸全套设计服务</p>
+                            <p>• 熟悉各行业标识设计标准，设计方案科学合理</p>
+                            <p>• 量身定制个性化设计方案，满足客户专属需求</p>
+                        </div>
+                        <div class="relative h-60 rounded-xl overflow-hidden" id="designCarousel">
+                            <div class="strength-carousel-item active">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/1/800/450" class="w-full h-full object-cover img-hover" alt="设计实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/2/800/450" class="w-full h-full object-cover img-hover" alt="设计实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/3/800/450" class="w-full h-full object-cover img-hover" alt="设计实力">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：服务实力 + 技术实力 -->
+                <div class="space-y-16 fade-element">
+                    <!-- 服务实力 -->
+                    <div class="card-dark p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-lightGreen mb-6 flex items-center">
+                            <i class="fa fa-users glass w-10 h-10 rounded-full flex items-center justify-center mr-3 text-white"></i>
+                            服务实力
+                        </h3>
+                        <div class="space-y-3 text-gray-300 mb-6">
+                            <p>• 一站式服务：设计+生产+安装+售后全程服务</p>
+                            <p>• 专业安装团队，经验丰富，安全高效</p>
+                            <p>• 完善售后服务体系，快速响应，及时解决问题</p>
+                            <p>• 全国上门服务，项目覆盖全国各地</p>
+                        </div>
+                        <div class="relative h-60 rounded-xl overflow-hidden" id="serviceCarousel">
+                            <div class="strength-carousel-item active">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/105/800/450" class="w-full h-full object-cover img-hover" alt="服务实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/106/800/450" class="w-full h-full object-cover img-hover" alt="服务实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/107/800/450" class="w-full h-full object-cover img-hover" alt="服务实力">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 技术实力 -->
+                    <div class="card-dark p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold text-lightGreen mb-6 flex items-center">
+                            <i class="fa fa-certificate glass w-10 h-10 rounded-full flex items-center justify-center mr-3 text-white"></i>
+                            技术实力
+                        </h3>
+                        <div class="space-y-3 text-gray-300 mb-6">
+                            <p>• 掌握多种标识制作工艺：钣金、亚克力、木工、喷漆、喷塑、丝印、UV打印等</p>
+                            <p>• 不断引进新技术、新工艺，提升产品品质</p>
+                            <p>• 产品符合国家环保标准，安全无毒，耐用性强</p>
+                            <p>• 多项技术专利与行业认证，技术领先</p>
+                        </div>
+                        <div class="relative h-60 rounded-xl overflow-hidden" id="technologyCarousel">
+                            <div class="strength-carousel-item active">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/108/800/450" class="w-full h-full object-cover img-hover" alt="技术实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/109/800/450" class="w-full h-full object-cover img-hover" alt="技术实力">
+                                </div>
+                            </div>
+                            <div class="strength-carousel-item">
+                                <div class="img-container w-full h-full">
+                                    <img src="https://picsum.photos/id/110/800/450" class="w-full h-full object-cover img-hover" alt="技术实力">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-[#151515]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-element">
+                <h2 class="section-title text-white">联系我们</h2>
+                <div class="title-underline bg-lightGreen/50"></div>
+                <p class="text-gray-400 mt-5 text-lg">欢迎来电咨询，竭诚为您服务</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-dark p-8 rounded-2xl text-center transition-all duration-500 hover:scale-105 fade-element">
+                    <div class="glass w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-phone text-2xl text-lightGreen"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">咨询热线</h3>
+                    <p class="text-gray-400 text-lg">杨先生：15111389258</p>
+                    <p class="text-gray-400 mt-2 text-lg">陈先生：13875804681</p>
+                </div>
+
+                <div class="card-dark p-8 rounded-2xl text-center transition-all duration-500 hover:scale-105 fade-element">
+                    <div class="glass w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-map-marker text-2xl text-lightGreen"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">ICP备案号：</h3>
+                    <p class="text-gray-400 text-lg">湘ICP备2026021475号</p>
+                    <p class="text-gray-400 mt-2 text-lg"></p>
+                </div>
+
+                <div class="card-dark p-8 rounded-2xl text-center transition-all duration-500 hover:scale-105 fade-element">
+                    <div class="glass w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-envelope text-2xl text-lightGreen"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">邮箱地址</h3>
+                    <p class="text-gray-400 text-lg">418579377@qq.com</p>
+                </div>
+            </div>
+
+            <div class="mt-16 max-w-2xl mx-auto fade-element">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <input type="text" placeholder="您的姓名" class="w-full px-5 py-4 rounded-xl glass border border-white/10 
+                    focus:outline-none focus:border-lightGreen text-white transition-all duration-300">
+                    
+                    <input type="text" placeholder="您的电话" class="w-full px-5 py-4 rounded-xl glass border border-white/10 
+                    focus:outline-none focus:border-lightGreen text-white transition-all duration-300">
+                    
+                    <textarea placeholder="留言内容" rows="4" class="w-full px-5 py-4 rounded-xl glass border border-white/10 
+                    focus:outline-none focus:border-lightGreen text-white md:col-span-2 transition-all duration-300"></textarea>
+                    
+                    <button type="submit" class="bg-lightGreen hover:bg-white hover:text-darkGreen px-8 py-4 rounded-xl 
+                    transition-colors md:col-span-2 font-bold btn-effect">
+                        提交留言 <i class="fa fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-[#0A0A0A] text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0 fade-element">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 glass rounded-xl flex items-center justify-center">
+                            <i class="fa fa-leaf text-lightGreen text-xl"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">长沙市大自然标识设计制作有限公司</h2>
+                    </div>
+                    <p class="text-gray-500">专业目视化设计、制作、安装一站式服务商</p>
+                </div>
+                <div class="flex gap-6 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-lightGreen transition-all duration-300 hover:scale-125"><i class="fa fa-weixin"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-lightGreen transition-all duration-300 hover:scale-125"><i class="fa fa-qq"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-lightGreen transition-all duration-300 hover:scale-125"><i class="fa fa-weibo"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-lightGreen transition-all duration-300 hover:scale-125"><i class="fa fa-phone"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-white/5 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>备案号：</p>
+                <a href='https://beian.miit.gov.cn/'target='_blank'>湘ICP备2026021475号</a>，
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 glass text-white w-14 h-14 rounded-full 
+    flex items-center justify-center shadow-lg opacity-0 invisible transition-all z-50 
+    hover:bg-lightGreen/50 hover:scale-110 active:scale-95">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-3', 'shadow-xl');
+                header.classList.remove('py-4', 'py-5');
+            } else {
+                header.classList.remove('py-3', 'shadow-xl');
+                header.classList.add('py-4', 'py-5');
+            }
+        });
+
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // 关闭移动端菜单
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // 轮播图功能
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        let currentIndex = 0;
+        
+        function showSlide(index) {
+            carouselItems.forEach(item => item.style.opacity = '0');
+            carouselDots.forEach(dot => dot.classList.remove('active'));
+            
+            if (index >= carouselItems.length) currentIndex = 0;
+            else if (index < 0) currentIndex = carouselItems.length - 1;
+            else currentIndex = index;
+            
+            carouselItems[currentIndex].style.opacity = '1';
+            carouselDots[currentIndex].classList.add('active');
+        }
+        
+        function nextSlide() {
+            currentIndex++;
+            showSlide(currentIndex);
+        }
+        
+        function prevSlide() {
+            currentIndex--;
+            showSlide(currentIndex);
+        }
+        
+        carouselDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(autoplay);
+                showSlide(index);
+                autoplay = setInterval(nextSlide, 6000);
+            });
+        });
+        
+        let autoplay = setInterval(nextSlide, 6000);
+        
+        nextBtn.addEventListener('click', () => {
+            clearInterval(autoplay);
+            nextSlide();
+            autoplay = setInterval(nextSlide, 6000);
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            clearInterval(autoplay);
+            prevSlide();
+            autoplay = setInterval(nextSlide, 6000);
+        });
+        
+        showSlide(currentIndex);
+
+        // 业务板块切换
+        const businessTabs = document.querySelectorAll('.business-tab');
+        const businessItems = document.querySelectorAll('.business-item');
+        
+        businessTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                businessTabs.forEach(t => t.classList.remove('active', 'bg-lightGreen', 'text-white'));
+                businessTabs.forEach(t => t.classList.add('glass'));
+                tab.classList.add('active', 'bg-lightGreen', 'text-white');
+                tab.classList.remove('glass');
+                
+                const category = tab.getAttribute('data-tab');
+                if (category === 'all') {
+                    businessItems.forEach(item => item.style.display = 'block');
+                } else {
+                    businessItems.forEach(item => {
+                        if (item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                            item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 导航高亮
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('nav-active');
+                }
+            });
+        });
+
+        // 滚动动画 + 视差效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-element');
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        if(entry.target.classList.contains('parallax-element')) {
+                            entry.target.classList.add('animate-parallax');
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+            
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            parallaxElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // 企业实力轮播
+        function initStrengthCarousel(carouselId) {
+            const carousel = document.getElementById(carouselId);
+            const items = carousel.querySelectorAll('.strength-carousel-item');
+            let index = 0;
+            
+            function showNextSlide() {
+                items.forEach(item => item.classList.remove('active'));
+                index = (index + 1) % items.length;
+                items[index].classList.add('active');
+            }
+            
+            setInterval(showNextSlide, 4000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initStrengthCarousel('productionCarousel');
+            initStrengthCarousel('designCarousel');
+            initStrengthCarousel('serviceCarousel');
+            initStrengthCarousel('technologyCarousel');
+        });
+    </script>
+</body>
+</html>
